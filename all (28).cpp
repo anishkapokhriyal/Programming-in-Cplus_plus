@@ -1,0 +1,33 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, temp;
+    cout << "Enter size of array: ";
+    cin >> n;
+     cout << n << " ";
+    
+    int arr[n];
+    cout << "Enter elements: ";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+    
+    // Bubble Sort
+    for (int i = 0; i < n - 1; i++) { // number of passes
+        for (int j = 0; j < n - i - 1; j++) {//i for comparing last 3 and 4 
+            if (arr[j] > arr[j + 1]) {
+                temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+    
+    cout << "Array in increasing order: ";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+    return 0;
+}
